@@ -1,0 +1,237 @@
+/* ==========================
+   RESET
+========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==========================
+   VARIÁVEIS
+========================== */
+
+:root {
+    --cor-fundo-inicio: #0f172a;
+    --cor-fundo-meio: #1e293b;
+    --cor-fundo-fim: #334155;
+
+    --cor-card: rgba(255, 255, 255, 0.08);
+
+    --cor-primaria: #2563eb;
+    --cor-primaria-hover: #1d4ed8;
+
+    --cor-texto: #ffffff;
+    --cor-texto-secundario: #cbd5e1;
+
+    --sombra-card: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================
+   BODY
+========================== */
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        var(--cor-fundo-inicio),
+        var(--cor-fundo-meio),
+        var(--cor-fundo-fim)
+    );
+
+    color: var(--cor-texto);
+}
+
+/* ==========================
+   CONTAINER
+========================== */
+
+.container {
+    width: 100%;
+    max-width: 500px;
+
+    padding: 35px;
+
+    text-align: center;
+
+    background: var(--cor-card);
+
+    backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    border-radius: 20px;
+
+    box-shadow: var(--sombra-card);
+
+    animation: aparecer 0.8s ease;
+}
+
+/* ==========================
+   PERFIL
+========================== */
+
+.perfil {
+    margin-bottom: 30px;
+}
+
+.perfil figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.perfil__foto {
+    width: 140px;
+    height: 140px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 4px solid var(--cor-primaria);
+
+    margin-bottom: 15px;
+
+    transition: transform 0.3s ease;
+}
+
+.perfil__foto:hover {
+    transform: scale(1.05);
+}
+
+.perfil__texto h1 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.perfil__texto p {
+    color: var(--cor-texto-secundario);
+    font-size: 1rem;
+}
+
+/* ==========================
+   LINKS
+========================== */
+
+.links ul {
+    list-style: none;
+}
+
+.links li {
+    margin-bottom: 15px;
+}
+
+.links a {
+    display: block;
+
+    padding: 16px;
+
+    text-decoration: none;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    color: var(--cor-texto);
+
+    background: linear-gradient(
+        135deg,
+        var(--cor-primaria),
+        var(--cor-primaria-hover)
+    );
+
+    border-radius: 12px;
+
+    transition: all 0.3s ease;
+}
+
+.links a:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+/* ==========================
+   RODAPÉ
+========================== */
+
+.rodape {
+    margin-top: 30px;
+
+    font-size: 0.9rem;
+
+    color: var(--cor-texto-secundario);
+}
+
+/* ==========================
+   ACESSIBILIDADE
+========================== */
+
+.sr-only {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+
+    white-space: nowrap;
+
+    border: 0;
+}
+
+/* ==========================
+   ANIMAÇÃO
+========================== */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================
+   RESPONSIVIDADE
+========================== */
+
+@media (max-width: 480px) {
+
+    .container {
+        padding: 25px;
+    }
+
+    .perfil__foto {
+        width: 110px;
+        height: 110px;
+    }
+
+    .perfil__texto h1 {
+        font-size: 1.6rem;
+    }
+
+    .links a {
+        padding: 14px;
+    }
+}
